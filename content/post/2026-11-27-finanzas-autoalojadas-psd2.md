@@ -73,7 +73,7 @@ Antes de cada actualización hago dos copias: un volcado de PostgreSQL y una cop
 
 Hubo un momento de duda que merece la pena contar. Enable Banking necesita una URL de redirección, y mi Securo vive en un nombre interno que ningún servidor de Internet sabe resolver. Pensé que eso iba a obligarme a publicar el servicio o a montar un dominio público con certificado solo para esto.
 
-No hizo falta. La redirección la hace el navegador, no los servidores de Enable Banking: después de autenticarse en el banco, es mi propio navegador, dentro de mi red, el que vuelve a la dirección interna. Enable Banking nunca necesita alcanzarla. Es uno de esos detalles que se entienden en cuanto uno dibuja el diagrama de secuencia y que, sin dibujarlo, cuestan una tarde.
+No hizo falta. La redirección la hace el navegador, no los servidores de Enable Banking: después de autenticarse en el banco, es mi propio navegador, dentro de mi red, el que vuelve a la dirección interna. Enable Banking nunca necesita alcanzarla. Explicado puede parecer complicado, pero es una chorrada...
 
 ### La clave privada
 
@@ -81,15 +81,11 @@ El PEM de Enable Banking vive en un único sitio: un directorio del contenedor c
 
 ## Lo que no habla PSD2
 
-La normativa cubre las cuentas de pago. Fuera se quedan cosas que, en el día a día, también son dinero: ciertas tarjetas de crédito emitidas por entidades que no ofrecen acceso PSD2 en España, y los productos de inversión.
+La normativa cubre las cuentas de pago. Fuera quedan aspectos como tarjetas de crédito o débito, cuyo desglose de productos es interesante para analizar el gasto, pero como digo, quedan fuera de la normativa de acceso PSD2 en España. Los productos de inversión también. l
 
 ### La tarjeta sin API
 
-Una de mis tarjetas no está disponible en Enable Banking. La solución es menos elegante, pero igual de fiable: una vez al mes descargo el CSV del extracto y lo subo a una pequeña página web propia que vive en el mismo contenedor. Un script lo importa en Securo con el mapeo de columnas correcto (el emisor invierte el signo de los importes y usa fechas en formato día/mes/año, por supuesto), descarta duplicados por la referencia de cada operación y busca en la cuenta corriente el cargo mensual de la tarjeta para enlazarlo como transferencia interna. Sin ese enlace, cada compra con tarjeta contaría dos veces: una al pagar y otra al liquidar el extracto. Si a los pocos días del corte no he subido el fichero, Home Assistant me lo recuerda en el móvil.
-
-### Las inversiones
-
-Mis fondos indexados están en una gestora que tiene una API REST con token personal. El problema es que esa API no ofrece tokens de solo lectura: el mismo token que consulta la cartera podría, en teoría, hacer otras cosas. Lo acepté sabiendo el riesgo y lo encerré lo mejor que supe. Hay un usuario Linux dedicado y sin shell, un servicio de systemd con el sistema de ficheros en solo lectura, sin capacidades y sin acceso a los directorios personales, y un script que solo hace dos peticiones GET. Cada mañana lee el valor de cada cartera y lo anota en Securo como el valor de un activo, con un usuario de Securo que solo sirve para eso. El resultado es que el patrimonio total del panel incluye las inversiones al día, sin que yo haga nada.
+Adicionalmente, una de mis tarjetas (AMEX) no está disponible en Enable Banking. La solución es menos elegante, pero igual de fiable: una vez al mes descargo el CSV del extracto y lo subo a una pequeña página web propia que vive en el mismo contenedor. Un script lo importa en Securo con el mapeo de columnas correcto (el emisor invierte el signo de los importes y usa fechas en formato día/mes/año, por supuesto), descarta duplicados por la referencia de cada operación y busca en la cuenta corriente el cargo mensual de la tarjeta para enlazarlo como transferencia interna. Sin ese enlace, cada compra con tarjeta contaría dos veces: una al pagar y otra al liquidar el extracto. Si a los pocos días del corte no he subido el fichero, Home Assistant me lo recuerda en el móvil.
 
 ## La IA, con correa corta
 
@@ -97,7 +93,7 @@ Con los datos entrando solos, el cuello de botella pasó a ser la categorizació
 
 Aquí metí un modelo de lenguaje, pero con unas condiciones que decidí antes de escribir una línea de código y que sigo creyendo que son las correctas para cualquier cosa que toque dinero:
 
-1. Las cuentas las hace el código. Python suma, resta y compara. El modelo no hace aritmética nunca.
+1. Las cuentas las hace el código. Python sabe sumar, restar y comparar SIN EQUIVOCARSE. El modelo no hace aritmética nunca.
 2. Al modelo solo llega lo mínimo. Un nombre de comercio limpio y un importe redondeado. Nunca un IBAN, un saldo, una transferencia o un Bizum, y nunca un nombre de persona: un filtro local descarta cualquier descripción que lo parezca antes de que salga nada del contenedor.
 3. La IA lee con un usuario de solo lectura. En Securo, un usuario con rol de lector no puede modificar nada por diseño: todas las rutas de escritura exigen un rol con permiso de escritura.
 4. Nada se aplica sin mi permiso.
@@ -112,7 +108,7 @@ El siguiente paso, ya diseñado, es un informe mensual con el mismo principio. E
 
 Todo este andamiaje existe para una pantalla. La de Securo, abierta cualquier mañana, enseña el saldo de todas las cuentas a la hora en que se sincronizaron, el patrimonio con las inversiones valoradas ese mismo día, el gasto del mes por categorías frente a la media y la evolución mes a mes. No hay nada especialmente sofisticado en esos gráficos. Lo sofisticado es que estén al día sin que nadie haya tocado nada.
 
-Con datos completos y limpios empiezan a verse cosas que la hoja de cálculo, con sus meses en blanco, nunca enseñó: qué recibos han subido sin avisar, cuánto pesan de verdad las suscripciones cuando se suman, en qué meses del año se va el dinero y por qué. La estadística doméstica tiene poco de glamurosa, pero tiene la virtud de no dejarse engañar por la memoria, que siempre recuerda que este mes hemos gastado poco.
+Con datos completos y limpios empiezan a verse cosas que la hoja de cálculo, con sus meses en blanco, nunca mostraba correctamente: qué recibos han subido sin avisar, cuánto pesan de verdad las suscripciones cuando se suman, en qué meses del año se va el dinero y por qué. La estadística doméstica tiene poco de glamurosa, pero es cruda como la realidad y permite ver por dónde se nos escapa el dinero. 
 
 ![Patrimonio neto a lo largo del último año, con su composición y la evolución mensual de cuentas, activos y pasivos.](/img/finanzas/securo-patrimonio.jpg)
 
@@ -132,6 +128,4 @@ Y, sobre todo, conviene leer el código antes de fiarse. Garantías como que un 
 
 ## Por qué cuento esto
 
-Porque estoy convencido de que la mayoría de la gente no sabe que esto existe. Pagamos con el móvil, consultamos el saldo diez veces al día y seguimos creyendo que la única forma de sacar los datos del banco es un PDF con logotipo. La PSD2 lleva años abriendo esa puerta y casi nadie fuera de las fintech ha pasado por ella.
-
-Montar algo así lleva unas cuantas tardes y exige cierto cuidado con la seguridad, que es justo la parte que más he disfrutado. A cambio, uno recupera algo que parecía perdido: la posibilidad de mirar su propio dinero con sus propias herramientas, en su propio servidor, con el detalle que quiera y sin pedirle permiso a nadie más que a sí mismo. Y, de paso, sin volver a abrir una hoja de cálculo un lunes.
+Porque estoy convencido de que la mayoría de la gente no sabe que esto existe. Pagamos con el móvil, consultamos el saldo diez veces al día y seguimos creyendo que la única forma de sacar los datos del banco es un PDF con logotipo. La PSD2 lleva años abriendo esa puerta y casi nadie fuera de las fintech ha pasado por ella. Montar algo así lleva unas cuantas tardes (noches) y exige cierto cuidado con la seguridad, que es justo la parte que más he disfrutado. A cambio, uno recupera algo que parecía perdido: la posibilidad de mirar su propio dinero con sus propias herramientas, en su propio servidor, con el detalle que quiera y sin pedirle permiso a nadie más que a sí mismo. Y, de paso, conseguir una visibilidad que hasta ahora pensaba que tenía en la cabeza, pero que he podido comprobar no era como pensaba. 
