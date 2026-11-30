@@ -1,7 +1,7 @@
 ---
 title: "Diseño y montaje de una estación remota basada en Hermes Lite 2"
 subtitle: "Este artículo fue publicado en la revista Radioaficionados URE - Octubre 2025"
-date: 2026-04-13T10:22:22.528Z
+date: 2026-02-01T10:22:22.528Z
 author: "EA1PYM"
 layout: "post"
 url: "/p/diseno-y-montaje-de-una-estacion/"

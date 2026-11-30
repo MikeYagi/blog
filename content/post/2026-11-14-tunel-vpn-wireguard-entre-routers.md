@@ -1,7 +1,7 @@
 ---
 title: "Túnel VPN WireGuard entre routers MikroTik para una estación remota"
 subtitle: "Cómo unir dos casas como si un cable de red las conectara, para operar el Hermes Lite 2 a distancia sin TeamViewer ni AnyDesk."
-date: 2026-11-14T12:22:37.364Z
+date: 2026-07-01T12:22:37.364Z
 author: "EA1PYM"
 layout: "post"
 url: "/p/tunel-vpn-wireguard-entre-routers/"

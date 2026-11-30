@@ -1,7 +1,7 @@
 ---
 title: "Mis cuentas, en mi casa"
 subtitle: "Cómo hacer que los bancos te cuenten cada mañana qué ha pasado con tu dinero, usando PSD2, Enable Banking y un servidor del tamaño de un libro."
-date: 2026-11-27
+date: 2026-09-15
 author: "EA1PYM"
 layout: "post"
 url: "/p/finanzas-autoalojadas-psd2/"
