@@ -6,6 +6,7 @@ author: "EA1PYM"
 layout: "post"
 url: "/p/dos-agentes-y-un-cerrojo/"
 image: "img/post-bg.jpg"
+thumbnail: "img/agentes/mini.jpg"
 tags: ["ia", "agentes", "homelab", "proxmox", "home-assistant", "seguridad"]
 categories: ["Redes"]
 draft: false
@@ -19,6 +20,8 @@ No se rompió nada importante, pero el solapamiento de acciones hizo que la auto
 
 En este artículo cuento cómo he hecho para que convivan y se lleven bien. Antes, sin embargo, conviene aclarar una palabra que se usa mucho y se entiende poco.
 
+![Esquema del montaje: los dos agentes en su contenedor, la carpeta compartida con el cerrojo y el nivel de permiso de cada máquina.](/img/agentes/esquema.jpg)
+
 ## Qué es (y qué no es) un agente
 
 La palabra *agente* se ha estirado tanto que ya cubre casi cualquier cosa que lleve IA dentro. A mí me ha resultado útil separar tres niveles, porque cada uno se diseña, se vigila y se paga de forma distinta.
@@ -28,6 +31,8 @@ El primero es la **automatización** de toda la vida. Reglas fijas: si pasa esto
 El segundo es el **flujo con un modelo dentro**. Sigue siendo un script que manda, con sus pasos fijos, pero en uno de ellos le pregunta algo a un modelo de lenguaje. En el [artículo sobre mis finanzas](/p/finanzas-autoalojadas-psd2/) conté uno: un proceso nocturno recoge los movimientos sin categoría y le pide al modelo una propuesta para cada uno. El modelo opina, pero no decide qué pasa después. Eso lo decide el script, que en última instancia, soy yo. 
 
 El tercero es el **agente** propiamente dicho: un modelo de lenguaje metido en un bucle y con herramientas a su alcance. Recibe un objetivo («averigua por qué el sensor del baño ha dejado de informar»), decide qué comando ejecutar, lee el resultado, decide el siguiente y sigue así hasta terminar o hasta atascarse. La diferencia con los dos niveles anteriores es que el camino no está escrito de antemano. Lo elige el modelo sobre la marcha.
+
+![Los tres niveles: automatización, flujo con IA dentro y agente.](/img/agentes/niveles.jpg)
 
 Y una aclaración que a mí me costó interiorizar: un agente no está siempre encendido, vigilando la casa. Arranca cuando alguien lo despierta, sea una persona con un mensaje o un temporizador con una tarea, trabaja un rato y se detiene. Todo lo que funciona de verdad en automático en mi red, el aviso de precios, la sincronización de las inversiones, los recordatorios del móvil, son scripts y automatizaciones de los de siempre. Muchos los escribió un agente, eso sí, pero luego corren solos, sin tokens y sin criterio.
 
