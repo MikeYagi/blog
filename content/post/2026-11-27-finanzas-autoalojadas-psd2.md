@@ -19,6 +19,8 @@ La hoja acabó como acaban esas cosas: con varios meses en blanco y la promesa d
 
 Este artículo cuenta cómo la usé para montar en casa un sistema que, cada mañana, recoge los movimientos de todas mis cuentas, los clasifica solo y me deja delante un panel con saldos, gastos por categoría y tendencias. Sin hojas de cálculo, sin descargar nada y sin que mis datos financieros salgan de un servidor que está en una estantería del salón.
 
+![Panel principal de Securo: saldo disponible, ingresos y gastos del mes, tasa de ahorro, gasto por categorías y movimientos del periodo. Importes ocultos y nombres pixelados.](/img/finanzas/securo-panel.jpg)
+
 ## Qué dice la PSD2 y por qué nos importa
 
 La Segunda Directiva de Servicios de Pago, en vigor desde 2018, obligó a los bancos a abrir el acceso a las cuentas a terceros autorizados. Distingue dos papeles. Los PISP pueden iniciar pagos en nombre del cliente, y los AISP, proveedores de información de cuentas, pueden leer saldos y movimientos. Para esto segundo, que es lo que nos interesa, el banco no puede negarse si el cliente da su consentimiento y el tercero tiene licencia.
@@ -111,6 +113,12 @@ El siguiente paso, ya diseñado, es un informe mensual con el mismo principio. E
 Todo este andamiaje existe para una pantalla. La de Securo, abierta cualquier mañana, enseña el saldo de todas las cuentas a la hora en que se sincronizaron, el patrimonio con las inversiones valoradas ese mismo día, el gasto del mes por categorías frente a la media y la evolución mes a mes. No hay nada especialmente sofisticado en esos gráficos. Lo sofisticado es que estén al día sin que nadie haya tocado nada.
 
 Con datos completos y limpios empiezan a verse cosas que la hoja de cálculo, con sus meses en blanco, nunca enseñó: qué recibos han subido sin avisar, cuánto pesan de verdad las suscripciones cuando se suman, en qué meses del año se va el dinero y por qué. La estadística doméstica tiene poco de glamurosa, pero tiene la virtud de no dejarse engañar por la memoria, que siempre recuerda que este mes hemos gastado poco.
+
+![Patrimonio neto a lo largo del último año, con su composición y la evolución mensual de cuentas, activos y pasivos.](/img/finanzas/securo-patrimonio.jpg)
+
+![Ingresos frente a gastos mes a mes, composición del ingreso neto y tendencias por categoría.](/img/finanzas/securo-ingresos-gastos.jpg)
+
+![Estado de cuentas: variación de cada categoría de ingresos y gastos respecto al mes anterior.](/img/finanzas/securo-estado-cuentas.jpg)
 
 ## Lo que aprendí por el camino
 
