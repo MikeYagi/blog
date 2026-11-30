@@ -1,5 +1,5 @@
 ---
-title: "Dos agentes y un cerrojo"
+title: "Entrenando a Claude y DeepSeek para que se lleven bien"
 subtitle: "Qué es de verdad un agente de IA, qué no lo es, y cómo hacer que dos de ellos trabajen en la misma red doméstica sin pisarse ni romper nada."
 date: 2026-11-30
 author: "EA1PYM"
