@@ -6,6 +6,7 @@ author: "EA1PYM"
 layout: "post"
 url: "/p/finanzas-autoalojadas-psd2/"
 image: "img/post-bg.jpg"
+thumbnail: "img/finanzas/miniatura.jpg"
 tags: ["psd2", "securo", "enable-banking", "proxmox", "homelab", "python"]
 categories: ["Redes"]
 draft: false

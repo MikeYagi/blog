@@ -1,7 +1,19 @@
 <!-- post list -->
 <div data-pagefind-ignore="all">
 {{ range $index, $element := $.Paginator.Pages }}
+{{- $post := . -}}
 <div class="post-preview">
+    {{- /* Miniatura: param "thumbnail" o, si no hay, la primera imagen del artículo */ -}}
+    {{- $thumb := .Params.thumbnail -}}
+    {{- if not $thumb -}}
+        {{- $m := findRE `!\[[^\]]*\]\([^)\s]+` .RawContent 1 -}}
+        {{- with index $m 0 -}}{{- $thumb = replaceRE `^.*\(` "" . -}}{{- end -}}
+    {{- end -}}
+    {{- with $thumb }}
+    <a href="{{ $post.Permalink }}" class="post-thumb" tabindex="-1" aria-hidden="true">
+        <img src="{{ if hasPrefix . "http" }}{{ . }}{{ else }}{{ . | relURL }}{{ end }}" alt="" loading="lazy">
+    </a>
+    {{- end }}
     <a href="{{ .Permalink }}">
         <h2 class="post-title">
             {{ .Title }}
@@ -36,7 +48,7 @@
         {{ end }}
     {{ end }}
     </p>
-
+    <div class="post-thumb-clear"></div>
 </div>
 <hr>
 {{ end }}

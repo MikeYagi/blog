@@ -12,6 +12,7 @@ preserveTaxonomyNames = true
   home = ["HTML", "RSS", "Algolia"]
 
 [params]
+  custom_css = ["css/miniaturas.css"]
   header_image = "img/home-bg.jpg"
   SEOTitle = "EA1PYM | Radio, RF y homelab"
   description = "Artículos de radioafición, RF y proyectos de red doméstica."
